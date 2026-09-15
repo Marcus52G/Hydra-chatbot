@@ -67,6 +67,7 @@ router.post("/submit", async (req, res) => {
 
     // ── 5. Build full client config ─────────────────────────
     const config = {
+      botNumber: waNumber,  
       business: {
         name:      data.biz_name.trim(),
         phone:     data.personal_number.trim(),
@@ -188,20 +189,7 @@ router.post("/submit", async (req, res) => {
     } catch (e) { console.error("Welcome SMS error:", e.message); }
 
     // SMS welcome to new client
-    try {
-      const { sendWelcomeSMS } = require("../services/smsService");
-      await sendWelcomeSMS(data.personal_number, data.owner_name, data.biz_name);
-      console.log("📱 Welcome SMS sent to client");
-    } catch (e) { console.error("Welcome SMS error:", e.message); }
-
-    // SMS alert to you
-    try {
-      const { sendAlertSMS } = require("../services/smsService");
-      await sendAlertSMS(
-        process.env.MANAGER_PHONE,
-        `New client: ${data.biz_name} (${waNumber}) - ${data.plan} plan`
-      );
-    } catch (e) { console.error("Owner SMS error:", e.message); }
+    
 
     // ── 12. Send success response ───────────────────────────
     res.json({
